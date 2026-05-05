@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Re-Intercambio - App de Intercambio de Objetos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #35b37e;
+      --secondary: #ffb347;
+      --bg: #f5f7fa;
+      --text: #222;
+      --muted: #777;
+      --card: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(245,247,250,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e6ee;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #7ad9a9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(53,179,126,0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(53,179,126,0.3);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      padding: 30px 0 40px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 420px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(53,179,126,0.08);
+      color: var(--primary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-mock {
+      width: 260px;
+      height: 520px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #ffffff, #e9edf5);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      position: relative;
+    }
+
+    .phone-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      background: #f7f8fc;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-status {
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .phone-tabs {
+      display: flex;
+      padding: 8px 10px;
+      gap: 6px;
+    }
+
+    .phone-tab {
+      flex: 1;
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 6px 0;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .phone-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .phone-content {
+      padding: 8px 10px 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .item-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      font-size: 0.7rem;
+    }
+
+    .item-img {
+      height: 70px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f9d976, #f39f86);
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .item-meta {
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .phone-fab {
+      position: absolute;
+      bottom: 26px;
+      right: 26px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 10px 20px rgba(53,179,126,0.5);
+    }
+
+    /* SECCIÓN PANTALLAS */
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 40px 0 10px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .screen-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen-header {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .screen-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(53,179,126,0.08);
+      color: var(--primary);
+    }
+
+    .screen-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .screen-wireframe {
+      border-radius: 12px;
+      border: 1px dashed #d5d9e5;
+      padding: 10px;
+      font-size: 0.75rem;
+      color: #555;
+      background: #f9fafc;
+    }
+
+    .wf-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .wf-pill {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #e1e5f0;
+    }
+
+    .wf-box {
+      flex: 1;
+      height: 40px;
+      border-radius: 8px;
+      background: #e1e5f0;
+    }
+
+    .wf-small {
+      width: 40%;
+    }
+
+    /* SECCIÓN FLUJO */
+
+    .flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .flow-step {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      display: flex;
+      gap: 10px;
+    }
+
+    .flow-step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-diagram {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      font-size: 0.8rem;
+    }
+
+    .flow-node {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #dde1ee;
+      display: inline-block;
+      margin-bottom: 6px;
+      background: #f9fafc;
+    }
+
+    .flow-arrow {
+      margin: 4px 0;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid #e2e6ee;
+      padding: 18px 20px 26px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      background: #f5f7fa;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .hero-right {
+        justify-content: flex-start;
+      }
+      .flow {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-icon">↔</div>
+        Re-Intercambio
+      </div>
+      <div class="nav-links">
+        <a href="#pantallas">Pantallas</a>
+        <a href="#flujo">Flujo</a>
+        <a href="#info">Info</a>
+      </div>
+      <a href="prototipo.html" class="btn btn-ghost">Ver prototipo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">
+          Intercambia <span>ropa y juguetes</span> que ya no usas.
+        </h1>
+        <p class="hero-subtitle">
+          Publica tus objetos, descubre los de otras personas, chatea y queda en un lugar seguro para intercambiarlos. Sin dinero, solo trueque.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">Publicar en menos de 1 minuto</div>
+          <div class="badge">Chat integrado</div>
+          <div class="badge">Intercambios locales</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#descargar" class="btn btn-primary">Descargar app (mock)</a>
+          <a href="#pantallas" class="btn btn-ghost">Ver diseño de pantallas</a>
+        </div>
+        <p class="hero-note">
+          Diseño conceptual · Ideal para prototipo en Figma o desarrollo en React Native / Flutter.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <!-- MOCKUP MÓVIL -->
+        <div class="phone-mock">
+          <div class="phone-inner">
+            <div class="phone-status">Re-Intercambio · 09:41</div>
+            <div class="phone-tabs">
+              <div class="phone-tab active">Explorar</div>
+              <div class="phone-tab">Chat</div>
+              <div class="phone-tab">Perfil</div>
+            </div>
+            <div class="phone-content">
+              <div class="item-card">
+                <div class="item-img"></div>
+                <div class="item-title">Chaqueta niño 6 años</div>
+                <div class="item-meta">A 2 km · Poco uso</div>
+              </div>
+              <div class="item-card">
+                <div class="item-img" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);"></div>
+                <div class="item-title">Caja de LEGO</div>
+                <div class="item-meta">A 1,5 km · Completa</div>
+              </div>
+              <div class="item-card">
+                <div class="item-img" style="background:linear-gradient(135deg,#f6d365,#fda085);"></div>
+                <div class="item-title">Muñeca + accesorios</div>
+                <div class="item-meta">A 3 km · Usado</div>
+              </div>
+              <div class="item-card">
+                <div class="item-img" style="background:linear-gradient(135deg,#84fab0,#8fd3f4);"></div>
+                <div class="item-title">Sudadera adolescente</div>
+                <div class="item-meta">A 4 km · Como nueva</div>
+              </div>
+            </div>
+          </div>
+          <a href="#publicar" class="phone-fab">+</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLAS -->
+    <section id="pantallas">
+      <h2 class="section-title">Pantallas principales del diseño</h2>
+      <p class="section-subtitle">
+        Estas “cards” representan las pantallas clave de la app: onboarding, explorar, detalle, publicar, chat y perfil.
+      </p>
+
+      <div class="screens-grid">
+        <!-- Onboarding -->
+        <div class="screen-card">
+          <div class="screen-header">
+            Onboarding
+            <span class="screen-tag">Primera vez</span>
+          </div>
+          <p class="screen-body">
+            Explica en 3 pasos cómo funciona la app: publica lo que no usas, descubre objetos cerca de ti y acuerda un intercambio.
+          </p>
+          <div class="screen-wireframe">
+            <div class="wf-row">
+              <div class="wf-pill"></div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-box"></div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-box wf-small"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home / Explorar -->
+        <div class="screen-card">
+          <div class="screen-header">
+            Home / Explorar
+            <span class="screen-tag">Principal</span>
+          </div>
+          <p class="screen-body">
+            Grid de objetos cercanos con filtros por categoría, distancia y estado. Botón flotante “+” para publicar.
+          </p>
+          <div class="screen-wireframe">
+            <div class="wf-row">
+              <div class="wf-pill"></div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-box"></div>
+              <div class="wf-box"></div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-box"></div>
+              <div class="wf-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalle de objeto -->
+        <div class="screen-card">
+          <div class="screen-header">
+            Detalle de objeto
+            <
