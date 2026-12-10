@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>Avgvstvs Forvm · Cellers 4.0</title>
+<meta name="claude:search" content="Web educativa i simulació SCADA interactiva del celler Avgvstvs Forvm (Baix Penedès). Mostra l’empresa, el procés d’elaboració del vi, un panell SCADA amb sensors, actuadors i PLC, traçabilitat de lots, ERP i conceptes d’Indústria 4.0. Estil panell industrial fosc color vi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#16090f;--card:#241119;--line:#4a2432;--wine:#a3203f;--gold:#e3b95f;--tx:#f3e8ea;--mut:#b99ba3;--ok:#3ddc84;--bad:#ff4d5e;--cy:#4cc9f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,'Times New Roman',serif}
+h1,h2,h3{font-family:Georgia,serif;margin:.2em 0}.w{max-width:1100px;margin:auto;padding:16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:#16090fee;display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:1px solid var(--line);z-index:5}
+nav button{background:none;border:1px solid var(--line);color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font:inherit}
+nav button.on{background:var(--wine);border-color:var(--wine)}
+section{display:none}section.on{display:block}
+.hero{padding:40px 16px;text-align:center;background:radial-gradient(circle at 50% 0,#5a1428,transparent 70%)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);color:var(--gold);letter-spacing:.08em}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.big{font-size:2rem;color:var(--gold)}.m{color:var(--mut);font-size:.9rem}
+.step{text-align:center;position:relative}.ic{font-size:3.4rem;width:96px;height:96px;margin:6px auto;border-radius:50%;background:#3a1625;display:grid;place-items:center;border:2px solid var(--wine);animation:fl 3s ease-in-out infinite}
+.step:nth-child(even) .ic{animation-delay:1.2s}@keyframes fl{50%{transform:translateY(-6px)}}
+.n{position:absolute;top:8px;left:12px;color:var(--gold);font-weight:bold}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.scada{background:#0b1218;border:1px solid #28475c;border-radius:14px;padding:12px;font-family:ui-monospace,Menlo,monospace;color:#cfe8f5}
+.scada .row{display:grid;gap:12px;grid-template-columns:2fr 1fr}@media(max-width:800px){.scada .row{grid-template-columns:1fr}}
+.pn{background:#101c26;border:1px solid #28475c;border-radius:10px;padding:10px;margin-bottom:10px}
+.pn h4{margin:0 0 6px;color:var(--cy);font-size:.85rem;letter-spacing:.1em}
+label{display:block;font-size:.8rem;margin-top:8px}input[type=range]{width:100%;accent-color:var(--wine)}
+.btn{background:var(--wine);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;margin:3px 3px 0 0}.btn.s{background:#28475c}.btn.r{background:#7a1020}
+.v{display:flex;justify-content:space-between;border-bottom:1px dashed #28475c;padding:3px 0}.v b{color:var(--ok)}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#444;margin-right:6px}.led.g1{background:var(--ok);box-shadow:0 0 8px var(--ok)}.led.r1{background:var(--bad);box-shadow:0 0 8px var(--bad);animation:bl .6s infinite}@keyframes bl{50%{opacity:.3}}
+table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{border-bottom:1px solid #28475c;padding:4px;text-align:left}tr.cl{cursor:pointer}tr.cl:hover{background:#18303f}
+#log{height:110px;overflow:auto;font-size:.75rem;color:#9bc}
+svg text{font-family:ui-monospace,monospace}.bt{animation:mv 3s linear infinite;animation-play-state:paused}.run .bt{animation-play-state:running}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(260px)}}
+.fl{animation:dash .8s linear infinite}@keyframes dash{to{stroke-dashoffset:-20}}
+.stack{display:flex;flex-direction:column;gap:6px}.tag{display:inline-block;background:#3a1625;border:1px solid var(--wine);border-radius:12px;padding:2px 10px;margin:2px;font-size:.8rem}
+.sc3{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}.sc2{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:12px}@media(max-width:900px){.sc3,.sc2{grid-template-columns:1fr}}
+select{width:100%;background:#16090f;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit}
+.tt th{background:#3a1625;color:var(--gold)}.tt td,.tt th{padding:7px;border-bottom:1px solid var(--line);font-size:.9rem}
+.pb{display:flex;align-items:center;gap:8px;background:#1d0f16;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px;font-size:.9rem}.pb span{flex:1}.pb.on{border-color:var(--gold)}
+.bar{flex:1;height:10px;background:#3a1625;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--wine)}.pb.dn .bar i{background:var(--ok)}
+.plant{display:flex;gap:10px;margin-top:10px}.tk{width:90px;height:130px;border:3px solid #8a6a74;border-radius:12px 12px 28px 28px;position:relative;overflow:hidden;background:#1d0f16}#lq{position:absolute;bottom:0;width:100%;height:0;background:#8c1736;transition:height .2s}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}.mini{background:#1d0f16;border-radius:8px;padding:6px 8px;display:flex;flex-direction:column}.mini b{font-size:.95rem}.mini b.bg{font-size:1.3rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#666;margin-right:6px}.dot.on{background:var(--ok);box-shadow:0 0 6px var(--ok)}.dot.al{background:var(--bad);box-shadow:0 0 6px var(--bad)}
+</style></head><body>
+<nav id="nav"><button class="on" data-t="a">🏛️ Empresa</button><button data-t="b">🍇 Procés productiu</button><button data-t="c">🖥️ SCADA (simulació)</button><button data-t="d">🌐 Indústria 4.0</button></nav>
+
+<section id="a" class="on"><div class="hero"><div style="font-size:3rem">🍷</div><h1>AVGVSTVS FORVM</h1><p class="m">Celler familiar a la Via Augusta · Baix Penedès</p></div>
+<div class="w"><div class="g">
+<div class="c"><div class="big">1990</div><div class="m">Any de fundació (propietat adquirida el 1983 vora la Via Augusta)</div></div>
+<div class="c"><div class="big">12,5 ha</div><div class="m">de vinya pròpia</div></div>
+<div class="c"><div class="big">👨‍🔬</div><div class="m">Enòleg: Enric Roca</div></div>
+<div class="c"><div class="big">📍</div><div class="m">Ctra. de Sant Vicenç, s/n (Les Deveses), 43700 El Vendrell</div></div></div>
+<h2 style="margin-top:20px">Què elaboren?</h2>
+<div class="c"><span class="tag">🍷 Vins negres Augustus</span><span class="tag">🥂 Blancs de Xarel·lo i Malvasia de Sitges</span><span class="tag">🔬 Microvinificacions (Garnatxa negra, Xarel·lo vermell)</span><span class="tag">🛎️ Enoturisme: visites i tastos</span></div>
+<p class="m">Una petita empresa amb vins de caràcter personal, que combina tradició romana (la Via Augusta dona nom al celler) i una elaboració cuidada per parcel·les. Fonts: Vinissimus, Enterwine, Penedès Turisme. Aquesta web és un projecte escolar: el celler real no és responsable de la simulació.</p></div></section>
+
+<section id="b"><div class="w"><h2>Del raïm a l’ampolla</h2><p class="m">Toca una fase per veure la màquina i el material.</p>
+<div class="g" id="steps"></div><div class="c" id="sd" style="margin-top:12px;text-align:center">👆 Selecciona una fase</div></div></section>
+
+<section id="c"><div class="w"><h2>🖥️ SCADA · Simulació de la fàbrica</h2><p class="m">Pren decisions, prem «Iniciar» i observa què passa al celler.</p>
+<div class="sc3">
+<div class="c"><h3>🎛️ Panell de control (decisions)</h3>
+<label>Tipus de vi</label><select id="tp"><option value="gar">Garnatxa Negra (negre)</option><option value="xar">Xarel·lo (blanc)</option><option value="mal">Malvasia de Sitges (blanc)</option></select>
+<label>Raïm de la verema: <b id="kgv">2600</b> kg</label><input type="range" id="kg" min="500" max="5000" step="100" value="2600">
+<label>Setpoint de temperatura de fermentació: <b id="spv">26</b> °C</label><input type="range" id="sp" min="10" max="32" value="26">
+<label>Mode del grup de fred</label><select id="md"><option value="a">AUTOMÀTIC (PLC)</option><option value="m">MANUAL</option><option value="o">APAGAT</option></select>
+<label>Vàlvula manual: <b id="vmv">0</b> %</label><input type="range" id="vm" min="0" max="100" value="0">
+<label>Velocitat d’embotellat: <b id="bsv">10</b> ampolles/cicle <span class="m">(més ràpid = més rebuigs)</span></label><input type="range" id="bs" min="5" max="40" value="10">
+<label>Comanda del client (ERP): <b id="odv">1000</b> ampolles</label><input type="range" id="od" min="200" max="3000" step="100" value="1000">
+<label>Velocitat de simulació</label><select id="sm"><option>1</option><option selected>2</option><option>5</option><option>10</option><option>20</option></select>
+<div style="margin-top:10px"><button class="btn" id="bI">▶ Iniciar</button><button class="btn s" id="bR">↺ Reiniciar</button><button class="btn r" id="bF">⚠ Avaria grup de fred</button><button class="btn r" id="bE">⛔ Parada d’emergència</button></div></div>
+<div class="c"><h3>🏭 Planta</h3><div id="ph"></div>
+<div class="plant"><div class="tk"><div id="lq"></div></div><div class="g2"><div class="mini"><span class="m">Lot</span><b id="iL"></b></div><div class="mini"><span class="m">Hora sim.</span><b id="iH"></b></div><div class="mini"><span class="m">Temperatura</span><b id="iT" class="bg"></b></div><div class="mini"><span class="m">Qualitat</span><b id="iQ" class="bg"></b></div></div></div>
+<div id="stt" class="m" style="margin-top:8px"></div></div>
+<div class="c"><h3>📡 Sensors i actuadors</h3><table class="tt" id="sen"></table></div></div>
+<div class="sc2"><div class="c"><h3>🧾 ERP – Comanda i resultats</h3><table class="tt" id="erp"></table><div id="ok" style="margin-top:8px;font-weight:bold"></div></div>
+<div class="c"><h3>🔎 Traçabilitat del lot <span class="tag" id="lc"></span></h3><table class="tt"><thead><tr><th>Hora sim.</th><th>Fase</th><th>Dades registrades</th></tr></thead><tbody id="tr"></tbody></table><p class="m">Cada fase queda registrada i enllaçada al lot, que va impès en un QR a l’etiqueta.</p></div></div></div></section>
+
+<section id="d"><div class="w"><h2>Indústria 4.0 al celler</h2><div class="g">
+<div class="c"><h3>📡 Sensors</h3>Temperatura (PT100), nivell, densitat, pH, presència d’ampolla, cabalímetre.</div>
+<div class="c"><h3>🔧 Actuadors</h3>Electrovàlvula de fred, bomba de trasllat, motors de cinta, cap d’etiquetatge.</div>
+<div class="c"><h3>🧠 PLC</h3>Executa la lògica: si T &gt; consigna+0,5 °C obre fred; interbloqueig: no embotella fins a densitat &lt; 1000.</div>
+<div class="c"><h3>🖥️ SCADA</h3>Visualitza el procés, registra dades, genera alarmes i permet ordres de l’operador.</div>
+<div class="c"><h3>☁️ IIoT i núvol</h3>Els sensors envien dades via MQTT/OPC UA per analitzar-les i fer manteniment predictiu.</div>
+<div class="c"><h3>📋 ERP</h3>Gestiona comandes, estoc i expedicions connectat a producció.</div>
+<div class="c"><h3>🔎 Traçabilitat</h3>Cada lot enllaça vinya, dades de fermentació i ampolles (codi QR a l’etiqueta).</div>
+<div class="c"><h3>👯 Bessó digital</h3>Aquesta simulació és un petit bessó digital per provar decisions sense risc.</div></div></div></section>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on')});
+const S=[['🍇','Verema','Tisora i caixes de 15 kg','Raïm de les 12,5 ha de vinya','Se selecciona el raïm a punt de maduració.'],
+['🧺','Recepció i selecció','Tolva, taula de selecció, bàscula','Raïm, caixes','Es pesa i es tria el raïm; es descarten brots i fulles.'],
+['⚙️','Premsat / despalillat','Despalilladora i premsa pneumàtica','Raïm, most','S’extreu el most (o es macera el negre amb pells).'],
+['🧪','Fermentació','Dipòsits d’inox amb refrigeració, bombes','Most, llevats, fred','Els llevats converteixen sucre en alcohol a 14-18 °C.'],
+['🛢️','Criança','Botes de roure','Vi, fusta','El vi repòs mesos en botes.'],
+['🍾','Embotellat','Embotelladora, filtre, taponadora','Ampolles, taps, vi','Es filtra i s’omple l’ampolla.'],
+['🏷️','Etiquetat i encaixat','Etiquetadora, encaixadora, paletitzadora','Etiquetes, caixes','Etiqueta amb lot i QR; es prepara per enviar.']];
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='c step';d.innerHTML=`<span class="n">${i+1}</span><div class="ic">${s[0]}</div><b>${s[1]}</b>`;d.style.cursor='pointer';d.onclick=()=>$('sd').innerHTML=`<div style="font-size:2.4rem">${s[0]}</div><h3>${s[1]}</h3><p>${s[4]}</p><span class="tag">🔩 ${s[2]}</span><span class="tag">📦 ${s[3]}</span>`;$('steps').appendChild(d)});
+// SIMULACIÓ
+const TY={gar:{c:'GAR',v:'Garnatxa negra',i:26,col:'#8c1736'},xar:{c:'XAR',v:'Xarel·lo',i:16,col:'#d9c25a'},mal:{c:'MAL',v:'Malvasia de Sitges',i:15,col:'#e3d27a'}};
+const PH=['🍇 Verema i recepció','⚙️ Despalillat i premsat','🧪 Fermentació','🛢️ Criança','🍾 Embotellat i etiquetat'];
+let st;
+function ev(f,d){st.ev.push([st.h.toFixed(0)+' h',f,d])}
+function reset(){const t=TY[$('tp').value];st={on:0,em:0,fail:0,h:0,ph:0,pg:[0,0,0,0,0],T:18,d:1090,q:100,vol:0,tot:0,acc:0,bot:0,good:0,bad:0,en:0,ts:0,tn:0,code:'AF-'+t.c+'-'+(100+Math.floor(Math.random()*900)),ev:[],t,kg:+$('kg').value,valve:0,sir:0,fin:0};$('bF').textContent='⚠ Avaria grup de fred';lab();draw()}
+[['kg','kgv'],['sp','spv'],['vm','vmv'],['bs','bsv'],['od','odv']].forEach(([a,b])=>$(a).oninput=()=>{$(b).textContent=$(a).value;if(a=='kg'&&!st.on)reset();draw()});
+$('tp').onchange=()=>{if(!st.on){$('sp').value=TY[$('tp').value].i;$('spv').textContent=$('sp').value;reset()}};
+$('bI').onclick=()=>{if(st.fin)reset();if(st.em){st.em=0;st.on=1}else st.on=st.on?0:1;lab();draw()};$('bR').onclick=reset;
+$('bE').onclick=()=>{st.em=!st.em;lab();draw()};$('bF').onclick=()=>{st.fail=!st.fail;$('bF').textContent=st.fail?'🔧 Reparar grup de fred':'⚠ Avaria grup de fred'};
+function lab(){$('bI').textContent=st.fin?'▶ Nou lot':st.on&&!st.em?'⏸ Pausa':st.h>0?'▶ Continuar':'▶ Iniciar'}
+let tm;function setT(){clearInterval(tm);tm=setInterval(tick,250/+$('sm').value)}
+$('sm').onchange=setT;
+function tick(){if(st.on&&!st.em&&!st.fin){const t=st.t,sp=+$('sp').value,md=$('md').value,p=st.pg;st.h++;
+let v=0;if(md=='a'){v=st.T>sp+.3?Math.min(1,(st.T-sp)/2+.3):0}else if(md=='m')v=$('vm').value/100;
+st.valve=v*100;const ef=st.fail?0:v;
+if(st.ph==2){const r=.55*Math.exp(.09*(st.T-18));st.d=Math.max(994,st.d-r);
+st.T=Math.min(42,Math.max(3,st.T+r*.9-ef*.08*Math.max(0,st.T-5)+(16-st.T)*.03));
+const dev=Math.abs(st.T-t.i);if(dev>4)st.q=Math.max(0,st.q-.05*(dev-4));
+st.en+=ef*1.5;st.ts+=st.T;st.tn++;p[2]=(1090-st.d)/96*100;
+st.sir=st.T>t.i+6||st.T>34?1:0;
+if(st.d<=994){p[2]=100;st.sir=0;st.ph=3;ev('Fermentació','T mitja '+(st.ts/st.tn).toFixed(1)+' °C · alcohol '+((1090-st.d)/7.5).toFixed(1)+' %')}}
+else{st.T+=(16-st.T)*.2;st.sir=0;
+if(st.ph==0){p[0]+=100/30;if(p[0]>=100){p[0]=100;st.ph=1;ev('Verema i recepció',st.kg+' kg '+t.v+' · parcel·la Les Deveses')}}
+else if(st.ph==1){p[1]+=100/40;st.vol=st.kg*.7*Math.min(1,p[1]/100);if(p[1]>=100){p[1]=100;st.ph=2;st.tot=Math.floor(st.vol/.75);ev('Despalillat i premsat',Math.round(st.vol)+' L de most')}}
+else if(st.ph==3){p[3]+=100/60;if(p[3]>=100){p[3]=100;st.ph=4;ev('Criança','60 h en botes de roure')}}
+else if(st.ph==4){const spd=+$('bs').value,rj=.01+(spd-5)*.006,n=Math.min(spd,st.tot-st.bot);
+for(let i=0;i<n;i++)Math.random()<rj?st.bad++:st.good++;st.bot+=n;p[4]=st.bot/st.tot*100;st.vol=(st.tot-st.bot)*.75;
+if(st.bot>=st.tot){st.fin=1;st.on=0;ev('Embotellat i etiquetat',st.good+' bones · '+st.bad+' rebutjades · qualitat '+st.q.toFixed(0)+' %');ev('ERP','Lot '+st.code+' disponible per expedir')}}}}
+lab();draw()}
+function draw(){const t=st.t,vm=Math.max(1,st.kg*.7);
+$('ph').innerHTML=PH.map((n,i)=>`<div class="pb ${i==st.ph&&!st.fin?'on':''} ${st.pg[i]>=100?'dn':''}"><span>${n}</span><div class="bar"><i style="width:${st.pg[i]}%"></i></div></div>`).join('');
+$('lq').style.height=Math.min(100,st.vol/vm*100)+'%';$('lq').style.background=t.col;
+$('iL').textContent=st.code;$('iH').textContent=Math.round(st.h);$('iT').textContent=st.T.toFixed(1)+' °C';$('iT').style.color=Math.abs(st.T-t.i)>4?'#ff4d5e':'#3ddc84';
+$('iQ').textContent=st.q.toFixed(0)+' %';$('iQ').style.color=st.q<80?'#ff4d5e':st.q<92?'#e3b95f':'#3ddc84';
+$('stt').textContent=st.fin?'✅ Producció acabada':st.em?'⛔ PARADA D’EMERGÈNCIA (prem Iniciar per reprendre)':st.fail?'⚠ Avaria al grup de fred: la temperatura no es pot controlar':st.sir?'🚨 Alarma: temperatura fora de rang':st.on?'En marxa…':'Atura · prem «Iniciar»';
+const ef=st.fail?0:st.valve,ds=(l,on,al)=>`<span class="dot ${al?'al':on?'on':''}"></span>`;
+const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+$('sen').innerHTML='<tr><th>Sensor</th><th>Valor</th></tr>'+row('Bàscula',st.kg+' kg')+row('Sonda temperatura',st.T.toFixed(1)+' °C')+row('Densímetre',st.d.toFixed(0)+' g/L')+row('pH',(3.9-(1090-st.d)/96*.45).toFixed(2))+row('Nivell most',Math.round(st.vol)+' L')+row('Comptador ampolles',st.bot+' / '+st.tot)+'<tr><th>Actuador</th><th>Estat</th></tr>'
++row('Motor premsa',ds(0,st.ph==1&&st.on&&!st.em)+(st.ph==1&&st.on&&!st.em?'ON':'OFF'))+row('Vàlvula de fred',ds(0,ef>1)+Math.round(ef)+' %')+row('Embotelladora / etiquetadora',ds(0,st.ph==4&&st.on&&!st.em)+(st.ph==4&&st.on&&!st.em?'ON':'OFF'))+row('Sirena d’alarma',ds(0,0,st.sir)+(st.sir?'ON':'OFF'));
+const od=+$('od').value,cost=st.kg*.9+st.en*.15,inc=st.good*9*st.q/100;
+$('erp').innerHTML=row('Comanda client',od+' ampolles')+row('Ampolles bones',st.good+' ('+Math.round(st.good/od*100)+' % de la comanda)')+row('Rebutjades',st.bad)+row('Cost (raïm + energia)',Math.round(cost)+' €')+row('Ingressos (9 €/ampolla × qualitat)',Math.round(inc)+' €')+`<tr><td><b>Marge</b></td><td><b style="color:${inc-cost>=0?'#3ddc84':'#ff4d5e'}">${Math.round(inc-cost)} €</b></td></tr>`;
+$('ok').innerHTML=st.fin?(st.good>=od?'✅ Comanda completada':'❌ Comanda NO completada: falten '+(od-st.good)+' ampolles (puja el raïm!)'):'⏳ Producció en curs…';
+$('lc').textContent=st.code;$('tr').innerHTML=st.ev.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('')||'<tr><td colspan="3" class="m">Encara no hi ha registres</td></tr>'}
+$('sp').value=26;reset();setT();
+</script></body></html>
